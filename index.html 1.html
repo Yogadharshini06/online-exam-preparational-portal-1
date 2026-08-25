@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EduVibe Pro | Online Exam Preparation</title>
+
+<style>
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #1e293b;
+}
+
+button {
+    font-family: inherit;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================================================
+   LOGIN PAGE
+========================================================= */
+
+#loginPage {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+
+    background:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,.18), transparent 25%),
+        radial-gradient(circle at 90% 80%, rgba(255,255,255,.15), transparent 25%),
+        linear-gradient(135deg, #4338ca, #6d28d9, #9333ea);
+}
+
+.login-box {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 620px;
+
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    box-shadow: 0 30px 80px rgba(0,0,0,.25);
+}
+
+
+/* LEFT */
+
+.login-left {
+    padding: 55px;
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30,27,75,.3),
+            rgba(76,29,149,.4)
+        ),
+        linear-gradient(135deg, #4f46e5, #7c3aed);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 35px;
+}
+
+.login-left h1 {
+    font-size: 45px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.login-left p {
+    font-size: 16px;
+    line-height: 1.7;
+    opacity: .9;
+    max-width: 450px;
+}
+
+.feature-list {
+    margin-top: 35px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 17px;
+    font-size: 16px;
+}
+
+.feature-icon {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: rgba(255,255,255,.2);
+}
+
+
+/* RIGHT */
+
+.login-right {
+    padding: 60px 55px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-right h2 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.login-subtitle {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+
+    padding: 15px;
+
+    border: 1px solid #dbe1ea;
+    border-radius: 10px;
+
+    outline: none;
+    font-size: 15px;
+
+    transition: .2s;
+}
+
+.form-group input:focus {
+    border-color: #6366f1;
+
+    box-shadow:
+        0 0 0 4px rgba(99,102,241,.12);
+}
+
+.login-button {
+    width: 100%;
+
+    border: none;
+    border-radius: 10px;
+
+    padding: 15px;
+
+    background: linear-gradient(
+        90deg,
+        #4f46e5,
+        #7c3aed
+    );
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(79,70,229,.3);
+}
+
+.demo-box {
+    margin-top: 18px;
+
+    padding: 12px;
+
+    background: #f1f5f9;
+
+    border-radius: 8px;
+
+    text-align: center;
+
+    font-size: 13px;
+    color: #64748b;
+}
+
+.error-message {
+    display: none;
+
+    color: #dc2626;
+    background: #fee2e2;
+
+    padding: 10px;
+
+    border-radius: 8px;
+
+    margin-bottom: 15px;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   APPLICATION
+========================================================= */
+
+#app {
+    display: none;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    height: 72px;
+
+    background: white;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 30px;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 100;
+}
+
+.nav-logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #4f46e5;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #4f46e5,
+        #9333ea
+    );
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 700;
+}
+
+.logout-button {
+    border: none;
+
+    background: #fee2e2;
+    color: #dc2626;
+
+    padding: 9px 15px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.logout-button:hover {
+    background: #fecaca;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+    position: fixed;
+
+    top: 72px;
+    left: 0;
+    bottom: 0;
+
+    width: 235px;
+
+    background: #111827;
+
+    padding: 25px 15px;
+
+    color: white;
+}
+
+.menu-title {
+    color: #64748b;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    margin: 12px 10px;
+}
+
+.menu-item {
+    padding: 13px 15px;
+
+    margin-bottom: 5px;
+
+    border-radius: 9px;
+
+    color: #cbd5e1;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: #4f46e5;
+    color: white;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.main-content {
+    margin-left: 235px;
+
+    padding: 35px;
+}
+
+
+/* =========================================================
+   DASHBOARD WELCOME
+========================================================= */
+
+.welcome-card {
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #7c3aed,
+            #9333ea
+        );
+
+    color: white;
+
+    border-radius: 20px;
+
+    padding: 35px;
+
+    margin-bottom: 30px;
+}
+
+.welcome-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    right: 30px;
+    top: -70px;
+
+    background: rgba(255,255,255,.1);
+
+    border-radius: 50%;
+}
+
+.welcome-card h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.welcome-card p {
+    opacity: .9;
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 20px;
+
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: white;
+
+    border-radius: 15px;
+
+    padding: 23px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.05);
+
+    transition: .2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-icon {
+    font-size: 30px;
+
+    margin-bottom: 15px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+}
+
+.stat-card p {
+    color: #64748b;
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 23px;
+}
+
+.view-all {
+    color: #4f46e5;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   EXAM CARDS
+========================================================= */
+
+.exam-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.exam-card {
+    background: white;
+
+    border-radius: 16px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.05);
+
+    transition: .25s;
+}
+
+.exam-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 15px 30px rgba(0,0,0,.08);
+}
+
+.exam-icon {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background: #ede9fe;
+
+    font-size: 27px;
+
+    margin-bottom: 18px;
+}
+
+.exam-card h3 {
+    margin-bottom: 9px;
+}
+
+.exam-card p {
+    color: #64748b;
+
+    font-size: 14px;
+
+    margin-bottom: 18px;
+}
+
+.start-button {
+    border: none;
+
+    background: #4f46e5;
+    color: white;
+
+    padding: 11px 18px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+}
+
+.start-button:hover {
+    background: #4338ca;
+}
+
+
+/* =========================================================
+   EXAM PAGE
+========================================================= */
+
+#examPage {
+    display: none;
+}
+
+.exam-top {
+    background: white;
+
+    padding: 20px 25px;
+
+    border-radius: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+.exam-top h2 {
+    margin-bottom: 5px;
+}
+
+.exam-top p {
+    color: #64748b;
+}
+
+.timer {
+    background: #fee2e2;
+
+    color: #dc2626;
+
+    padding: 12px 20px;
+
+    border-radius: 10px;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.timer.warning {
+    animation: blink .7s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: .5;
+    }
+}
+
+
+/* PROGRESS */
+
+.progress-wrapper {
+    background: #e2e8f0;
+
+    height: 8px;
+
+    border-radius: 10px;
+
+    margin-bottom: 25px;
+
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+
+    width: 0%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4f46e5,
+            #9333ea
+        );
+
+    transition: .3s;
+}
+
+
+/* QUESTION */
+
+.question-card {
+    background: white;
+
+    padding: 35px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.05);
+}
+
+.question-number {
+    color: #6366f1;
+
+    font-weight: 700;
+
+    margin-bottom: 15px;
+}
+
+.question-text {
+    font-size: 23px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    margin-bottom: 25px;
+}
+
+.option {
+    padding: 16px;
+
+    border: 2px solid #e2e8f0;
+
+    border-radius: 10px;
+
+    margin-bottom: 12px;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.option:hover {
+    border-color: #6366f1;
+
+    background: #f5f3ff;
+}
+
+.option.selected {
+    border-color: #4f46e5;
+
+    background: #ede9fe;
+
+    color: #312e81;
+
+    font-weight: 600;
+}
+
+.exam-actions {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 25px;
+}
+
+.action-button {
+    padding: 13px 25px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+}
+
+.previous-button {
+    background: #e2e8f0;
+
+    color: #334155;
+}
+
+.next-button {
+    background: #4f46e5;
+
+    color: white;
+}
+
+.submit-button {
+    background: #16a34a;
+
+    color: white;
+}
+
+
+/* =========================================================
+   RESULT
+========================================================= */
+
+#resultPage {
+    display: none;
+}
+
+.result-container {
+    max-width: 720px;
+
+    margin: 40px auto;
+
+    background: white;
+
+    padding: 50px;
+
+    border-radius: 22px;
+
+    text-align: center;
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,.07);
+}
+
+.result-icon {
+    font-size: 70px;
+
+    margin-bottom: 15px;
+}
+
+.result-container h1 {
+    margin-bottom: 8px;
+}
+
+.result-container > p {
+    color: #64748b;
+}
+
+.final-score {
+    font-size: 60px;
+
+    font-weight: 800;
+
+    color: #4f46e5;
+
+    margin: 20px 0;
+}
+
+.result-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 15px;
+
+    margin: 30px 0;
+}
+
+.result-box {
+    background: #f8fafc;
+
+    padding: 20px;
+
+    border-radius: 10px;
+}
+
+.result-box h3 {
+    font-size: 24px;
+
+    margin-bottom: 5px;
+}
+
+.result-box p {
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+.dashboard-button {
+    background: #4f46e5;
+
+    color: white;
+
+    border: none;
+
+    padding: 13px 30px;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width: 1000px) {
+
+    .login-box {
+        grid-template-columns: 1fr;
+    }
+
+    .login-left {
+        display: none;
+    }
+
+    .stats-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .exam-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .navbar {
+        padding: 0 15px;
+    }
+
+    .user-info span {
+        display: none;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .exam-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .exam-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .question-text {
+        font-size: 19px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     LOGIN PAGE
+========================================================= -->
+
+<section id="loginPage">
+
+    <div class="login-box">
+
+        <!-- LEFT SIDE -->
+
+        <div class="login-left">
+
+            <div class="logo">
+                🎓 EduVibe Pro
+            </div>
+
+            <h1>
+                Prepare.<br>
+                Practice.<br>
+                Perform.
+            </h1>
+
+            <p>
+                Your smart online exam preparation platform
+                designed to help students practice, improve
+                and achieve better results.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    Interactive Mock Tests
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    Real-Time Exam Timer
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    Instant Results
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    Performance Tracking
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="login-right">
+
+            <h2>
+                Welcome Back 👋
+            </h2>
+
+            <p class="login-subtitle">
+                Login to continue your preparation
+            </p>
+
+            <div
+                class="error-message"
+                id="loginError">
+                Please enter your email and password.
+            </div>
+
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label>
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-button">
+
+                    Login to Dashboard →
+
+                </button>
+
+            </form>
+
+
+            <div class="demo-box">
+
+                💡 Demo:
+                Enter any valid email and password.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     APPLICATION
+========================================================= -->
+
+<div id="app">
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<nav class="navbar">
+
+    <div class="nav-logo">
+        🎓 EduVibe Pro
+    </div>
+
+
+    <div class="nav-right">
+
+        <div class="user-info">
+
+            <div
+                class="avatar"
+                id="avatar">
+                Y
+            </div>
+
+            <span id="userName">
+                Student
+            </span>
+
+        </div>
+
+
+        <button
+            class="logout-button"
+            onclick="logout()">
+
+            Logout
+
+        </button>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+    <div class="menu-title">
+        Main Menu
+    </div>
+
+
+    <div
+        class="menu-item active"
+        id="dashboardMenu"
+        onclick="showDashboard()">
+
+        🏠 Dashboard
+
+    </div>
+
+
+    <div
+        class="menu-item"
+        onclick="scrollToExams()">
+
+        📝 Mock Tests
+
+    </div>
+
+
+    <div class="menu-item">
+
+        📊 Performance
+
+    </div>
+
+
+    <div class="menu-item">
+
+        📚 Study Materials
+
+    </div>
+
+
+    <div class="menu-item">
+
+        🏆 Leaderboard
+
+    </div>
+
+
+    <div class="menu-title">
+
+        Account
+
+    </div>
+
+
+    <div class="menu-item">
+
+        ⚙ Settings
+
+    </div>
+
+</aside>
+
+
+
+<!-- =========================================================
+     DASHBOARD
+========================================================= -->
+
+<main
+    class="main-content"
+    id="dashboardPage">
+
+
+    <!-- WELCOME -->
+
+    <div class="welcome-card">
+
+        <h1>
+
+            Hello,
+            <span id="welcomeName">
+                Student
+            </span>
+            👋
+
+        </h1>
+
+        <p>
+            Ready to continue your exam preparation?
+            Choose a mock test below and start practicing.
+        </p>
+
+    </div>
+
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats-grid">
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                📝
+            </div>
+
+            <h2>
+                24
+            </h2>
+
+            <p>
+                Tests Completed
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🎯
+            </div>
+
+            <h2>
+                82%
+            </h2>
+
+            <p>
+                Average Score
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🏆
+            </div>
+
+            <h2>
+                12
+            </h2>
+
+            <p>
+                Achievements
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🔥
+            </div>
+
+            <h2>
+                7 Days
+            </h2>
+
+            <p>
+                Current Streak
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- EXAMS -->
+
+    <div class="section-header">
+
+        <h2>
+            Available Mock Tests
+        </h2>
+
+        <button
+            class="view-all"
+            onclick="scrollToExams()">
+
+            View All →
+
+        </button>
+
+    </div>
+
+
+
+    <div
+        class="exam-grid"
+        id="examCards">
+
+
+        <!-- PYTHON -->
+
+        <div class="exam-card">
+
+            <div class="exam-icon">
+                🐍
+            </div>
+
+            <h3>
+                Python Programming
+            </h3>
+
+            <p>
+                5 Questions • 5 Minutes
+            </p>
+
+            <button
+                class="start-button"
+                onclick="startExam('Python Programming')">
+
+                Start Test
+
+            </button>
+
+        </div>
+
+
+        <!-- AI -->
+
+        <div class="exam-card">
+
+            <div class="exam-icon">
+                🤖
+            </div>
+
+            <h3>
+                Artificial Intelligence
+            </h3>
+
+            <p>
+                5 Questions • 5 Minutes
+            </p>
+
+            <button
+                class="start-button"
+                onclick="startExam('Artificial Intelligence')">
+
+                Start Test
+
+            </button>
+
+        </div>
+
+
+        <!-- DATA SCIENCE -->
+
+        <div class="exam-card">
+
+            <div class="exam-icon">
+                📊
+            </div>
+
+            <h3>
+                Data Science
+            </h3>
+
+            <p>
+                5 Questions • 5 Minutes
+            </p>
+
+            <button
+                class="start-button"
+                onclick="startExam('Data Science')">
+
+                Start Test
+
+            </button>
+
+        </div>
+
+
+        <!-- WEB DEVELOPMENT -->
+
+        <div class="exam-card">
+
+            <div class="exam-icon">
+                🌐
+            </div>
+
+            <h3>
+                Web Development
+            </h3>
+
+            <p>
+                5 Questions • 5 Minutes
+            </p>
+
+            <button
+                class="start-button"
+                onclick="startExam('Web Development')">
+
+                Start Test
+
+            </button>
+
+        </div>
+
+
+        <!-- DATABASE -->
+
+        <div class="exam-card">
+
+            <div class="exam-icon">
+                🗄️
+            </div>
+
+            <h3>
+                Database Management
+            </h3>
+
+            <p>
+                5 Questions • 5 Minutes
+            </p>
+
+            <button
+                class="start-button"
+                onclick="startExam('Database Management')">
+
+                Start Test
+
+            </button>
+
+        </div>
+
+
+        <!-- MACHINE LEARNING -->
+
+        <div class="exam-card">
+
+            <div class="exam-icon">
+                🧠
+            </div>
+
+            <h3>
+                Machine Learning
+            </h3>
+
+            <p>
+                5 Questions • 5 Minutes
+            </p>
+
+            <button
+                class="start-button"
+                onclick="startExam('Machine Learning')">
+
+                Start Test
+
+            </button>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<!-- =========================================================
+     EXAM PAGE
+========================================================= -->
+
+<main
+    class="main-content"
+    id="examPage">
+
+
+    <div class="exam-top">
+
+        <div>
+
+            <h2 id="examTitle">
+                Python Programming
+            </h2>
+
+            <p>
+
+                Question
+                <span id="currentQuestion">
+                    1
+                </span>
+
+                of
+
+                <span id="totalQuestions">
+                    5
+                </span>
+
+            </p>
+
+        </div>
+
+
+        <div
+            class="timer"
+            id="timer">
+
+            ⏱ 05:00
+
+        </div>
+
+    </div>
+
+
+
+    <!-- PROGRESS -->
+
+    <div class="progress-wrapper">
+
+        <div
+            class="progress-bar"
+            id="progressBar">
+        </div>
+
+    </div>
+
+
+
+    <!-- QUESTION -->
+
+    <div class="question-card">
+
+
+        <div class="question-number">
+
+            Question
+            <span id="questionNumber">
+                1
+            </span>
+
+        </div>
+
+
+        <div
+            class="question-text"
+            id="questionText">
+
+            Question will appear here
+
+        </div>
+
+
+        <div id="optionsContainer">
+        </div>
+
+
+        <div class="exam-actions">
+
+
+            <button
+                class="action-button previous-button"
+                id="previousButton"
+                onclick="previousQuestion()">
+
+                ← Previous
+
+            </button>
+
+
+            <button
+                class="action-button next-button"
+                id="nextButton"
+                onclick="nextQuestion()">
+
+                Next →
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<!-- =========================================================
+     RESULT PAGE
+========================================================= -->
+
+<main
+    class="main-content"
+    id="resultPage">
+
+
+    <div class="result-container">
+
+
+        <div class="result-icon">
+            🎉
+        </div>
+
+
+        <h1>
+            Exam Completed!
+        </h1>
+
+
+        <p>
+            Great job! Here is your performance.
+        </p>
+
+
+        <div
+            class="final-score"
+            id="finalScore">
+
+            0%
+
+        </div>
+
+
+        <div class="result-grid">
+
+
+            <div class="result-box">
+
+                <h3 id="correctAnswers">
+                    0
+                </h3>
+
+                <p>
+                    Correct
+                </p>
+
+            </div>
+
+
+            <div class="result-box">
+
+                <h3 id="wrongAnswers">
+                    0
+                </h3>
+
+                <p>
+                    Wrong
+                </p>
+
+            </div>
+
+
+            <div class="result-box">
+
+                <h3 id="answeredQuestions">
+                    0
+                </h3>
+
+                <p>
+                    Answered
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="dashboard-button"
+            onclick="showDashboard()">
+
+            ← Back to Dashboard
+
+        </button>
+
+    </div>
+
+</main>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+let currentQuestionIndex = 0;
+
+let selectedAnswers = [];
+
+let score = 0;
+
+let timerInterval = null;
+
+let timeLeft = 300;
+
+
+/* =========================================================
+   QUESTION DATABASE
+========================================================= */
+
+const questions = [
+
+    {
+        question:
+        "Which keyword is used to define a function in Python?",
+
+        options: [
+            "function",
+            "def",
+            "fun",
+            "define"
+        ],
+
+        answer: 1
+    },
+
+
+    {
+        question:
+        "Which data type is immutable in Python?",
+
+        options: [
+            "List",
+            "Dictionary",
+            "Set",
+            "Tuple"
+        ],
+
+        answer: 3
+    },
+
+
+    {
+        question:
+        "Which library is widely used for Data Science in Python?",
+
+        options: [
+            "Pandas",
+            "HTML",
+            "CSS",
+            "Bootstrap"
+        ],
+
+        answer: 0
+    },
+
+
+    {
+        question:
+        "What does AI stand for?",
+
+        options: [
+            "Automated Internet",
+            "Artificial Intelligence",
+            "Advanced Information",
+            "Application Intelligence"
+        ],
+
+        answer: 1
+    },
+
+
+    {
+        question:
+        "Which algorithm is commonly used for classification?",
+
+        options: [
+            "Linear Regression",
+            "Logistic Regression",
+            "K-Means",
+            "PCA"
+        ],
+
+        answer: 1
+    }
+
+];
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+document
+.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+
+    const email =
+        document
+        .getElementById("email")
+        .value
+        .trim();
+
+
+    const password =
+        document
+        .getElementById("password")
+        .value
+        .trim();
+
+
+    const error =
+        document
+        .getElementById("loginError");
+
+
+    if (
+        email === "" ||
+        password === ""
+    ) {
+
+        error.style.display = "block";
+
+        return;
+
+    }
+
+
+    error.style.display = "none";
+
+
+    /*
+       Get name from email
+       example:
+
+       yogaa@gmail.com
+
+       becomes:
+
+       Yogaa
+    */
+
+    let name =
+        email
+        .split("@")[0];
+
+
+    name =
+        name
+        .charAt(0)
+        .toUpperCase()
+        +
+        name.slice(1);
+
+
+    document
+    .getElementById("userName")
+    .innerText = name;
+
+
+    document
+    .getElementById("welcomeName")
+    .innerText = name;
+
+
+    document
+    .getElementById("avatar")
+    .innerText =
+        name
+        .charAt(0)
+        .toUpperCase();
+
+
+    /*
+       Hide Login
+    */
+
+    document
+    .getElementById("loginPage")
+    .style.display = "none";
+
+
+    /*
+       Show Application
+    */
+
+    document
+    .getElementById("app")
+    .style.display = "block";
+
+
+    showDashboard();
+
+});
+
+
+/* =========================================================
+   SHOW DASHBOARD
+========================================================= */
+
+function showDashboard() {
+
+    clearInterval(timerInterval);
+
+
+    document
+    .getElementById("dashboardPage")
+    .style.display = "block";
+
+
+    document
+    .getElementById("examPage")
+    .style.display = "none";
+
+
+    document
+    .getElementById("resultPage")
+    .style.display = "none";
+
+
+    window.scrollTo(0, 0);
+
+}
+
+
+/* =========================================================
+   START EXAM
+========================================================= */
+
+function startExam(subject) {
+
+
+    currentQuestionIndex = 0;
+
+    score = 0;
+
+    selectedAnswers =
+        new Array(
+            questions.length
+        ).fill(null);
+
+
+    timeLeft = 300;
+
+
+    document
+    .getElementById("dashboardPage")
+    .style.display = "none";
+
+
+    document
+    .getElementById("resultPage")
+    .style.display = "none";
+
+
+    document
+    .getElementById("examPage")
+    .style.display = "block";
+
+
+    document
+    .getElementById("examTitle")
+    .innerText = subject;
+
+
+    loadQuestion();
+
+
+    startTimer();
+
+
+    window.scrollTo(0, 0);
+
+}
+
+
+/* =========================================================
+   LOAD QUESTION
+========================================================= */
+
+function loadQuestion() {
+
+
+    const question =
+        questions[
+            currentQuestionIndex
+        ];
+
+
+    document
+    .getElementById("questionText")
+    .innerText =
+        question.question;
+
+
+    document
+    .getElementById("questionNumber")
+    .innerText =
+        currentQuestionIndex + 1;
+
+
+    document
+    .getElementById("currentQuestion")
+    .innerText =
+        currentQuestionIndex + 1;
+
+
+    document
+    .getElementById("totalQuestions")
+    .innerText =
+        questions.length;
+
+
+    /*
+       Progress
+    */
+
+    const progress =
+        (
+            (currentQuestionIndex + 1)
+            /
+            questions.length
+        ) * 100;
+
+
+    document
+    .getElementById("progressBar")
+    .style.width =
+        progress + "%";
+
+
+    /*
+       Options
+    */
+
+    const container =
+        document
+        .getElementById(
+            "optionsContainer"
+        );
+
+
+    container.innerHTML = "";
+
+
+    question.options.forEach(
+        function(option, index) {
+
+
+            const optionDiv =
+                document.createElement(
+                    "div"
+                );
+
+
+            optionDiv.className =
+                "option";
+
+
+            optionDiv.innerText =
+                option;
+
+
+            /*
+               Restore selected answer
+            */
+
+            if (
+                selectedAnswers[
+                    currentQuestionIndex
+                ]
+                === index
+            ) {
+
+                optionDiv.classList.add(
+                    "selected"
+                );
+
+            }
+
+
+            /*
+               Click option
+            */
+
+            optionDiv.onclick =
+                function() {
+
+
+                    selectedAnswers[
+                        currentQuestionIndex
+                    ] = index;
+
+
+                    document
+                    .querySelectorAll(
+                        ".option"
+                    )
+                    .forEach(
+                        function(item) {
+
+                            item.classList.remove(
+                                "selected"
+                            );
+
+                        }
+                    );
+
+
+                    optionDiv.classList.add(
+                        "selected"
+                    );
+
+                };
+
+
+            container.appendChild(
+                optionDiv
+            );
+
+        }
+    );
+
+
+    /*
+       Previous button
+    */
+
+    const previous =
+        document
+        .getElementById(
+            "previousButton"
+        );
+
+
+    if (
+        currentQuestionIndex === 0
+    ) {
+
+        previous.disabled = true;
+
+        previous.style.opacity = ".5";
+
+    } else {
+
+        previous.disabled = false;
+
+        previous.style.opacity = "1";
+
+    }
+
+
+    /*
+       Next button
+    */
+
+    const next =
+        document
+        .getElementById(
+            "nextButton"
+        );
+
+
+    if (
+        currentQuestionIndex
+        === questions.length - 1
+    ) {
+
+        next.innerText =
+            "Submit Exam ✓";
+
+        next.className =
+            "action-button submit-button";
+
+    } else {
+
+        next.innerText =
+            "Next →";
+
+        next.className =
+            "action-button next-button";
+
+    }
+
+}
+
+
+/* =========================================================
+   NEXT QUESTION
+========================================================= */
+
+function nextQuestion() {
+
+
+    /*
+       If last question
+    */
+
+    if (
+        currentQuestionIndex
+        === questions.length - 1
+    ) {
+
+        finishExam();
+
+        return;
+
+    }
+
+
+    currentQuestionIndex++;
+
+
+    loadQuestion();
+
+}
+
+
+/* =========================================================
+   PREVIOUS QUESTION
+========================================================= */
+
+function previousQuestion() {
+
+
+    if (
+        currentQuestionIndex > 0
+    ) {
+
+        currentQuestionIndex--;
+
+        loadQuestion();
+
+    }
+
+}
+
+
+/* =========================================================
+   TIMER
+========================================================= */
+
+function startTimer() {
+
+
+    clearInterval(timerInterval);
+
+
+    updateTimer();
+
+
+    timerInterval =
+        setInterval(
+            function() {
+
+
+                timeLeft--;
+
+
+                updateTimer();
+
+
+                if (
+                    timeLeft <= 0
+                ) {
+
+                    clearInterval(
+                        timerInterval
+                    );
+
+
+                    alert(
+                        "Time is up! Your exam will be submitted."
+                    );
+
+
+                    finishExam();
+
+                }
+
+            },
+            1000
+        );
+
+}
+
+
+/* =========================================================
+   UPDATE TIMER
+========================================================= */
+
+function updateTimer() {
+
+
+    const minutes =
+        Math.floor(
+            timeLeft / 60
+        );
+
+
+    const seconds =
+        timeLeft % 60;
+
+
+    const timer =
+        document
+        .getElementById("timer");
+
+
+    timer.innerText =
+        "⏱ " +
+        String(minutes)
+        .padStart(2, "0")
+        +
+        ":" +
+        String(seconds)
+        .padStart(2, "0");
+
+
+    /*
+       Warning when less than 30 seconds
+    */
+
+    if (
+        timeLeft <= 30
+    ) {
+
+        timer.classList.add(
+            "warning"
+        );
+
+    } else {
+
+        timer.classList.remove(
+            "warning"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   FINISH EXAM
+========================================================= */
+
+function finishExam() {
+
+
+    clearInterval(
+        timerInterval
+    );
+
+
+    score = 0;
+
+
+    /*
+       Calculate score
+    */
+
+    selectedAnswers.forEach(
+        function(answer, index) {
+
+            if (
+                answer ===
+                questions[index].answer
+            ) {
+
+                score++;
+
+            }
+
+        }
+    );
+
+
+    const total =
+        questions.length;
+
+
+    const wrong =
+        total - score;
+
+
+    const percentage =
+        Math.round(
+            (score / total) * 100
+        );
+
+
+    /*
+       Hide Exam
+    */
+
+    document
+    .getElementById("examPage")
+    .style.display = "none";
+
+
+    /*
+       Show Result
+    */
+
+    document
+    .getElementById("resultPage")
+    .style.display = "block";
+
+
+    /*
+       Result data
+    */
+
+    document
+    .getElementById("finalScore")
+    .innerText =
+        percentage + "%";
+
+
+    document
+    .getElementById("correctAnswers")
+    .innerText =
+        score;
+
+
+    document
+    .getElementById("wrongAnswers")
+    .innerText =
+        wrong;
+
+
+    document
+    .getElementById("answeredQuestions")
+    .innerText =
+        total;
+
+
+    window.scrollTo(0, 0);
+
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+function logout() {
+
+
+    clearInterval(
+        timerInterval
+    );
+
+
+    /*
+       Hide Application
+    */
+
+    document
+    .getElementById("app")
+    .style.display = "none";
+
+
+    /*
+       Show Login
+    */
+
+    document
+    .getElementById("loginPage")
+    .style.display = "flex";
+
+
+    /*
+       Clear Login
+    */
+
+    document
+    .getElementById("email")
+    .value = "";
+
+
+    document
+    .getElementById("password")
+    .value = "";
+
+
+    document
+    .getElementById("loginError")
+    .style.display = "none";
+
+}
+
+
+/* =========================================================
+   SCROLL TO MOCK TESTS
+========================================================= */
+
+function scrollToExams() {
+
+
+    /*
+       If dashboard is not visible,
+       show it first.
+    */
+
+    showDashboard();
+
+
+    setTimeout(
+        function() {
+
+            document
+            .getElementById(
+                "examCards"
+            )
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+        },
+        100
+    );
+
+}
+
+
+</script>
+
+</body>
+</html>
